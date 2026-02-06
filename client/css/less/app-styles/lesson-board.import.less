@@ -1,0 +1,675 @@
+
+#lessonClock {
+    font-size: 3em;
+    position: absolute;
+    top: 5px;
+    right: 475px;
+}
+
+#btnRefreshPage {
+  left: calc(~'50% - 100px');
+  position: absolute;
+  top: 20px;
+  width: 200px;
+}
+
+.StatusKeyBox(@size) {
+	border: 1px solid #000000;
+	content: ' ';
+	display: inline-block;
+	float: left;
+	margin-right: 5px;
+	height: @size; 
+	width: @size;
+}
+
+
+
+.lessonBoard {
+	.fullScreen(10px, 0, 20px, 0);
+	background: #EFEFEF;
+	border: 1px solid #333333;
+	box-shadow: 1px 1px 3px #333;
+	width: calc(~'100% - 40px');
+
+
+	#conLessonDate {
+	    float: right;
+	    position: relative;
+	    top: -60px;
+	    width: auto;
+	    z-index: 2000;
+
+		#txtLessonDate {
+		    background: transparent;
+		    border: none;
+		    box-shadow: none;
+		    color: #FFFFFF;
+		    cursor: pointer;
+		    font-size: 1.7em;
+		    text-align: right;
+		    width: 400px;
+
+		    &[disabled] { cursor: default; } 
+		}
+
+	}/*-- /#conLessonDate --*/
+
+
+	.boardHeadings {
+		font: bold 1.7em "Times New Roman", "serif";
+		float: left;
+		margin: 15px 30px 0 10px;
+
+		&#startTime {  }
+		&#privateLessons {  }
+		&#addLesson { 			
+			font-family: Arial;
+			margin-right: 10px;
+			position: relative;
+			top: -5px;
+
+		}
+		&#formInstrUpload {
+			margin-left: 0;
+			margin-right: 75px;
+		}
+
+		&#formInstrUpload{
+			.input-group { margin-top: -3px;  }
+		}
+
+		&.sideColumn { 
+			border-bottom: 1px solid #333333;
+			margin-right: 0;
+			padding-bottom: 8px;
+			width: calc(~'100% - 20px');
+		}
+
+
+	}
+
+
+	#conLessonBoard {
+	    position: absolute;
+	    top: 0;
+	    bottom: 50px;
+	    left: 0;
+	    right: 0;
+	    width: 85%;
+	    min-height: 1px;
+	    padding: 0 5px;		
+
+		.instrView& {
+			width: 70%;
+		}
+
+
+
+/*
+	#verticalScroller {
+	    position: absolute;
+	    width:52px;
+	    height: 180px;
+	    border: 1px solid red;
+	    overflow: hidden;
+	}
+
+	#verticalScroller > div{
+	    position:absolute;
+	    width:50px;
+	    height:50px;
+	    border: 1px solid blue;
+	    overflow:hidden;
+	}
+*/
+
+
+		#conPrivateTimes {
+			background: #FFFFFF;
+			border: 1px solid #666666;
+			border-radius: 8px;
+			bottom: 0px;
+			box-shadow: 1px 1px 8px -1px #333333 inset;
+			overflow-y: scroll;
+			// padding: 15px 0 20px;
+			padding: 0;
+			position: absolute;
+			top: 50px;
+			width: 100%;
+
+
+			.timeSlot {
+				.clearfix();
+		
+				position: relative;
+
+				border-top: 2px solid #FF0000;
+				font-family: @ArialFont;
+				padding: 0 3px;
+			}
+			
+
+			.conStartTime {
+				float: left;
+				font: bold 2.4em @ArialFont;
+				padding: 10px 0;
+				text-align: center;
+				width: 150px;
+
+				.startTime {
+
+				}
+
+				.conCapDisciplines {
+					font-size: 1.1rem;
+					margin-top: 15px;
+
+					p { margin-top: 5px; }
+
+					.btnDiscipline {
+				    @btnSize: 50px;
+				    @btnColorOPEN: #00cd00;
+				    @btnColorCLOSED: #da3f3f;
+
+				    background-color: @btnColorOPEN;
+				    background-repeat: no-repeat;
+				    background-size: @btnSize;
+				    border: 1px solid darken(@btnColorOPEN, 20);
+				    height: @btnSize;
+				    margin: 0 5px;
+				    width: @btnSize;
+
+				    &:before {
+				    	@iconSize: 10px;
+				    	
+				    	bottom: 16px;
+				    	color: #FFFFFF;
+				    	content: '\f00c';
+				    	display: block;
+				    	float: left;
+				    	font-family: 'FontAwesome';
+				    	height: @iconSize;
+				    	position: relative;
+				    	right: 4px;
+				    	width: @iconSize;
+
+				    }/*-- /:before --*/
+
+						&[data-discipline='SKI'] { background-image: url(@SkiingBkgndImg); }
+						&[data-discipline='SB'] { 
+							background-image: url(@SnowboardingBkgndImg);
+    					background-position: 3px 2px;
+						}/*-- /.SB --*/
+						
+						&[data-current-status='CLOSED'] {
+					    background-color: @btnColorCLOSED;
+					    border: 1px solid darken(@btnColorCLOSED, 20);
+
+					    &:before { content: '\f05e'; }
+
+						}/*-- /.CLOSED --*/
+
+					}/*-- /.btnDiscipline --*/
+				}/*-- /.conCapDisciplines --*/
+					
+
+				.conLimitDisciplines {
+					font-size: 1.1rem;
+					margin: 0 10px;
+					position: relative;
+					top: 15px;
+					
+					p {
+						border-bottom: 1px solid #000000;
+						letter-spacing: 1px;
+						margin: 10px 0 5px;
+						padding-bottom: 4px;
+					}
+
+					.conLimitDisciplineGroup {
+						clear: both;
+						position: relative;
+
+						@inputWidth: 45px;
+
+						label {
+							display: block;
+							float: left;
+							margin-top: 7px;
+							text-align: left;
+							width: calc(50% - @inputWidth);
+						}
+						input {
+							display: block;
+							float: right;
+							padding: 5px;
+							position: relative;
+							width: @inputWidth;
+
+							&[disabled=true] {
+								color: #999999;
+								cursor: not-allowed;
+							}
+						}
+
+						&[data-disable-limit=true]::before {
+							color: red;
+							content: '\f05e';
+							font: 16px 'FontAwesome';
+							position: absolute;
+							right: 7px;
+							top: 5px;
+							z-index: 10;
+						}
+					}/*-- /.conLimitDisciplineGroup --*/
+
+				}/*-- /.conLimitDisciplines --*/
+			}/*-- /.conStartTime --*/
+
+
+			.conScheduledStudents {
+				.clearfix();
+
+				border-left: 150px solid #DDDDDD;
+				padding: 0px 0px 20px 0px;
+			}/*-- /.conScheduledStudents --*/
+
+
+			.conLessonCard {
+				border: 2px solid @gray-light;
+				float: left;
+				font-size: 1.3em;
+				margin: 15px;
+				min-height: 150px;
+				padding: 0;
+				position: relative;
+				width: 425px;
+
+				.instrView& {
+					min-height: 170px;
+					width: 300px;
+				}
+
+				.cardColor(@color) {
+					border-color: @color;
+					
+					h3 { background: @color; }
+					.editInfo { color: darken(@color, 20%); }
+
+				}
+
+				&.highlight { box-shadow: 0px 0px 10px 4px #ffd700; }
+
+				&.NOTCONFIRMED 	{ 
+					border-color: #000000;
+					
+					h3 { background: #000000; }
+					.editInfo { color: lighten(#000000, 60%); }					
+				}
+
+				&.NOTCHECKEDIN 	{ .cardColor(@gray-light); 		}
+				&.CHECKEDIN 		{ .cardColor(@brand-primary); }
+				&.START 				{ .cardColor(@brand-success); }
+				&.HASNOTSTARTED { .cardColor(@brand-danger); 	}
+
+				.ddLessonOpts {
+					line-height: 1.2;
+
+					.lessonOpts {
+						overflow: hidden;
+
+						li {
+
+							&.confirmInstructor {
+								text-align: center;
+
+								.btnConfirmInstructor {
+	
+									.fa-stack-2x { font-size: 1.6em; }
+									
+									.fa-stack-1x { 
+										font-size: 1.2em;
+										left: 10px;
+										top: 2px;
+									}
+
+									.text {  }
+								}/*-- /btnConfirmInstructor --*/
+								
+
+							}/*-- /&.confirmInstructor --*/
+
+
+							&.cancelConfirmItem {
+								
+								a { position: relative; }
+
+								button { 
+									position: absolute;
+									bottom: 3px;
+		    						right: -200px;
+								}
+
+								i.fa { padding-right: 5px; }
+
+							}/*-- /&.cancelConfirmItem --*/
+
+						}/*-- /li --*/
+
+					}/*-- /.lessonOpts --*/
+				}/*-- /.ddLessonOpts --*/
+
+
+				h3 {
+					box-shadow: 0px 0px 5px rgba(255, 255, 255, 0.15);
+					color: #FFFFFF;
+					font-size: 0.8em;
+					margin: 0;
+					padding: 3px;
+					text-align: center;
+				}
+
+
+				.info {
+					float: left;
+					margin: 5px 0 10px;
+					width: 50%;
+						
+					.instrView& {
+						float: none;
+						width: 100%;
+
+						&.student { 
+							h4 { font-size: 0.9em; }
+							p { font-size: 1em; }
+						}
+					}
+
+					h4 {
+						font-size: 1.1em;
+						border-bottom: 1px solid #222222;
+						margin: 0 5px 8px;
+						
+						&[data-requested="true"] {
+							padding-right: 5px;
+
+							&:after {
+								background: @brand-danger;
+								border-radius: 3px;
+								color: #FFFFFF;
+								content: 'R';
+								float: right;
+								font-size: 60%;
+								line-height: 1.4;
+								padding: 0 5px;
+								text-align: center;
+								vertical-align: middle;
+							}
+
+						}
+					}/*-- /h4 --*/
+
+					.nameStyling(@fontSize) {
+						font-size: @fontSize;
+						font-weight: bold;
+						line-height: 1.2;
+						margin: 0 10px;
+					}
+
+					p {
+						.nameStyling(1.3em);
+					}/*-- /p --*/
+
+/*
+chosen-container chosen-container-single chosen-container-active chosen-with-drop
+*/
+					div[id^="ddInstrChosen"] {
+						top: -2px;
+
+						.chosen-single {
+							.nameStyling(1.9em);
+							.stampedMixin();
+							font-style: italic;
+							
+							/*-- Choosen Styling overrides --*/
+							border: none;
+							background: none;
+							border-radius: 0px;
+							box-shadow: none;
+					    line-height: 27px;
+					    padding: 0;
+					    overflow: visible;						
+						
+							div {
+								right: 10px;
+							}
+
+							span {
+								white-space: normal;
+							}
+						}
+
+						&.chosen-container-active.chosen-with-drop {
+							top: -4px;
+
+							.chosen-single {
+								border: 1px solid #AAAAAA;
+								border-bottom: none;
+								bottom: 0px;
+								height: 33px;
+						    padding: 3px 0px 3px 9px;
+						    right: 10px;
+
+								div {
+									right: 0px;
+								}
+							}
+						}
+
+					}
+
+				}/*-- /.info --*/
+
+				.lessonIndicatorIcons() {
+					position: absolute;
+					top: -3px;
+					color: #f5f5f5;
+				}
+
+				.conAdtlPeople {
+					.lessonIndicatorIcons();
+
+					left: 1px;
+
+					#viewKiosk& {
+				    top: 5px;
+				    right: 15px;
+				    left: auto;
+				    color: black;
+				    transform: scale(1.5);						
+					}
+				}/*-- /.conAdtlPeople --*/
+				
+				.conHasLessonNote {
+					.lessonIndicatorIcons();
+
+				  left: 60px;
+
+				  #viewKiosk& { display: none; }
+				}
+
+			}/*-- /.conLessonCard --*/
+
+		}/*-- /#conPrivateTimes --*/
+
+    }/*-- /.conLessonBoard --*/
+
+	
+	#conScheduledLessons {
+	    position: absolute;
+	    top: 0;
+	    bottom: 0px;
+	    right: 0;
+	    width: 15%;
+	    min-height: 1px;
+	    padding: 0 5px;		
+
+		.instrView& {
+			right: 15%;
+		}
+
+		#conScheduledTimes {
+		    overflow-y: scroll;
+		    position: absolute;
+		    top: 50px;
+		    bottom: 0px;
+		    right: 0;
+		    left: 15px;
+
+
+			.scheduledSlot {
+
+				p { 
+					border-top: 3px solid #1B3280;
+					margin: 15px 5px 0 0;
+				} 
+
+				ul.instructors {
+					background-position: center left;
+					background-repeat: no-repeat;
+					background-size: 60px;
+					border-top: 2px dashed #333333;
+					list-style: none;
+					margin: 0 15px 20px;
+					min-height: 50px;
+					padding: 10px 10px 10px 70px;
+
+					&.skiing 		{ background-image: url(@SkiingBkgndImg); }
+					&.snowboarding 	{ background-image: url(@SnowboardingBkgndImg); }
+					&.desk			{ background-image: url(@DeskBkgndImg); }
+
+					li { font-size: 1.1em; margin: 10px 0; }
+
+					&:nth-of-type(1) { border-top: none; }
+				}
+
+			}/*-- /.scheduledSlot --*/
+		
+
+		}/*-- /#conScheduledTimes --*/
+
+
+	}/*-- /#conScheduledLessons --*/
+
+
+	
+	#conInstrDisciplines {
+	    position: absolute;
+	    top: 0;
+	    bottom: 0px;
+	    right: 0;
+	    width: 15%;
+	    min-height: 1px;
+	    padding: 0 5px;		
+	
+		.tab-pane {
+		    bottom: 0px;
+		    left: 15px;
+		    overflow-y: scroll;
+		    padding: 20px 0;
+		    position: absolute;
+		    right: 0;
+		    top: 90px;
+		    z-index: 5;
+
+		}/*-- /#conScheduledDisciplines --*/
+
+		#displnTabs { 
+			padding-top: 55px; 
+
+			a[role="tab"] { padding: 5px 10px; }
+		}
+
+
+	}/*-- /#conInstrDisciplines --*/
+
+
+
+	#conStatusKey {
+		position: absolute;
+		bottom: 7px;
+		left: 50px;
+		width: 85%;
+
+		@keyBoxSize : 35px;
+		.lessonStatus { 
+			float: left;
+			font: bold 1.1em "Arial", "san-serif";
+			line-height: @keyBoxSize;
+			margin: 0 65px;
+			vertical-align: top;
+
+			&.NOTCONFIRMED:before 	{ .StatusKeyBox(@keyBoxSize); background: #000000; 	}
+			&.NOTCHECKEDIN:before 	{ .StatusKeyBox(@keyBoxSize); background: @gray-light; 	}
+			&.CHECKEDIN:before 		{ .StatusKeyBox(@keyBoxSize); background: @brand-primary; 	}
+			&.START:before 			{ .StatusKeyBox(@keyBoxSize); background: @brand-success; 	}
+			&.HASNOTSTARTED:before 	{ .StatusKeyBox(@keyBoxSize); background: @brand-danger; 	}
+
+
+		}
+
+	}/*-- /#conStatusKey --*/
+
+
+
+
+}/*-- /.lessonBoard --*/
+
+
+
+#lessonInfoModalHeading {	
+
+	background-repeat: no-repeat;
+	background-position: 0 50%;
+	background-size: contain;
+	font-size: 30px;
+	padding-left: 45px;
+
+	&.SB 		{ background-image: url(@SnowboardingBkgndImg); }
+	&.SKI 		{ background-image: url(@SkiingBkgndImg); }
+	// &.PVT-RACE	{ background-image: url(@SkiingBkgndImg); }
+	&.PVT-RACE 		{ background-image: url(@RacingBkgndImg); background-size: 35px; }
+	&.RACE-SL	{ background-image: url(@SkiingBkgndImg); }
+	&.RACE-GS	{ background-image: url(@SkiingBkgndImg); }
+
+}
+
+#conLessonInfoModal {
+	background-color: #77ab69;
+	border: 1px #CCCCCC;
+	border-radius: 12px;
+	box-shadow: 2px 2px 7px #333333;
+	padding: 10px;
+
+	[class^="col-"] { margin-bottom: 8px; }
+
+	.label { font-weight: normal; padding-left: 0; }
+
+	.info { font-weight: bold; padding-left: 4px; }
+
+
+
+}/*-- /#conLessonInfoModal --*/
+
+
+
+
+
+
+
+
+
+
+
+

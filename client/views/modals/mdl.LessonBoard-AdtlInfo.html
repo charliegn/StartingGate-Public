@@ -1,0 +1,90 @@
+<template name="mdl_LessonBoard_AdtlInfo">
+	{{#with currLessonId}}
+	
+		<div class="modal-header">
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>				
+			<h2 id="lessonInfoModalHeading" class="modal-title {{discipline}}" >{{student.fullName}}</h2>
+		</div>
+		<div class="modal-body">
+			
+			<div id="conLessonInfoModal">
+
+				<div class="row">
+					<div class="col-sm-8">
+						<div class="label">Birthday</div>
+						<div class="info">{{student.dob}}</div>
+					</div>
+					<div class="col-sm-8">
+						<div class="label">Parent</div>
+						<div class="info">{{parent.fullName}}</div>
+					</div>
+					<div class="col-sm-8">
+						<div class="label">Phone Number</div>
+						<div class="info">{{phoneNumber}}</div>
+					</div>
+				</div>
+			
+
+				<div class="row">
+					<div class="col-sm-8">
+						<div class="label">Lesson Type</div>
+						<div class="info">{{lessonType}}</div>
+					</div>
+					<div class="col-sm-8">
+						<div class="label">Ability Level</div>
+						<div class="info">{{abilityLevel}}</div>
+					</div>
+					<div class="col-sm-8">
+						<div class="label">Duration</div>
+						<div class="info">{{duration}}</div>
+					</div>
+				</div>
+			
+
+				<div class="row">
+					<div class="col-sm-24">
+						<div class="label">Special Needs</div>
+						<div class="info">{{specialNeeds}}</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-sm-24">
+						<div class="label">Notes</div>
+						<div class="info">{{notes}}</div>
+					</div>
+				</div>
+
+			</div>
+				
+			<h3>Additional People</h3>
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th>First</th>
+						<th>Last</th>
+						<th>Age</th>
+					</tr>
+				</thead>
+				<tbody>
+					{{#each additionalPeople}}
+						<tr>
+							<td>{{firstName}}</td>
+							<td>{{lastName}}</td>
+							<td>{{age}}</td>
+						</tr>
+					{{else}}
+						<h4 class="stamped text-center">No Additional People</h4>
+					{{/each}}
+				</tbody>
+
+			</table>
+					  
+
+
+		</div>
+
+	{{/with}}
+
+
+</template>

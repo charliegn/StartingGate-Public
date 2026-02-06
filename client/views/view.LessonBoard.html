@@ -1,0 +1,272 @@
+
+<template name="view_Lesson_Board">
+    <div id="viewLessonBoard" class="lessonBoard container {{#if isInstructorHelper}}instrView{{/if}}">
+
+
+		<div id="conLessonDate">
+    	<input type="text" id="txtLessonDate" autocomplete="off" class="form-control" disabled="{{#unless notKiosk}}disabled{{/unless}}" />
+    </div>
+
+
+    	<div id="conLessonBoard">
+	
+			<div class="row">
+				<div id="startTime" class="boardHeadings">Start Times</div>
+				<div id="privateLessons" class="boardHeadings">Private Lessons</div>
+				
+				{{#if adminNotKiosk}}
+					{{#if isInstructorHelper}}
+						<div class="ddAdminInstrOpts input-group dropdown">
+							<i class="editInfo fa fa-cogs fa-2x dropdown-toggle" data-toggle="dropdown"></i>
+							<ul class="adminInstrOpts dropdown-menu" role="menu">
+								<li><button id="btnManageInstructor" class="btn btn-none"><i class="fa fa-user fa-lg text-info"></i> Manage Instructor Info</button></li>
+								<li role="separator" class="divider"></li>
+								<li><button id="exportInstrList" class="btn btn-none"><i class="fa fa-download fa-lg text-success"></i> Download Instructor Schedule</button></li>
+							</ul>			
+						</div>
+						{{> action_Upload_Instr_Schedule}}						
+					{{else}}
+						<div id="conSearchLesson" class="boardHeadings">
+							{{> EasySearch.Input index=searchPrivateLessonsIndex attributes=searchAttributes noDocumentsOnEmpty=true}}
+
+							<div id="conSearchLessonResults">
+								{{#EasySearch.Each index=searchPrivateLessonsIndex}}
+									{{> tmpl_Search_Results }}
+								{{/EasySearch.Each}}
+							</div>
+
+							{{> EasySearch.LoadMore index=searchPrivateLessonsIndex}}
+
+							{{#EasySearch.IfNoResults index=searchPrivateLessonsIndex}}
+								<div class="no-results">No results found!</div>
+							{{/EasySearch.IfNoResults}}
+						</div>
+						<div id="addLesson" class="boardHeadings pull-right">
+							<button id="btnAddALesson" class="btn btn-success invert"><i class="fa fa-plus"></i> Add a Lesson</button>
+		        </div>
+					{{/if}}
+		  	{{/if}}
+			</div>
+
+			<div id="conPrivateTimes">
+			{{#if Template.subscriptionsReady}}
+
+					{{#each startTimeGroupHelper true}}
+						<!-- New Lesson Start Time -->
+						<div class="timeSlot">
+							
+							<div class="conStartTime">
+								<div class="startTime">{{lessonTimeAs12hrFormatHelper lessonStartTime}}</div>
+								{{#if isLessonBoard}}
+								<div class="conCapDisciplines">
+										<p>Disciplines Available</p>
+										
+										<button
+											class="btnDiscipline"
+											data-current-status="{{disciplineStatus.SKI}}"
+											data-discipline="SKI"
+											data-lesson-time-slot="{{lessonStartTime}}"
+										>
+											&nbsp;
+										</button>
+									
+									<button 
+										class="btnDiscipline"
+										data-current-status="{{disciplineStatus.SB}}"
+										data-discipline="SB"
+										data-lesson-time-slot="{{lessonStartTime}}"
+										>
+										&nbsp;
+									</button>
+
+								</div>
+
+								<div class="conLimitDisciplines clearfix">
+									<p>Lesson Limits</p>
+
+									<!-- <input class="txtDisciplineLimit SKI" type="number" value={{disciplineLimit.SKI}} /> -->
+										<div
+											class="conLimitDisciplineGroup"
+											data-disable-limit={{disableDisciplineLimit 'SKI'}}
+										>
+										<label>Skiing</label>
+										<input
+											class="txtDisciplineLimit"
+											data-discipline="SKI"
+											data-lesson-time-slot="{{lessonStartTime}}"
+											disabled={{disableDisciplineLimit 'SKI'}}
+											min="0"
+											type="number"
+											value={{disciplineLimit.SKI}}
+											/>
+										</div>
+										<div
+											class="conLimitDisciplineGroup"
+											data-disable-limit={{disableDisciplineLimit 'SB'}}
+										>
+											<label>Snowboard</label>
+											<input
+												class="txtDisciplineLimit"
+												data-discipline="SB"
+												data-lesson-time-slot="{{lessonStartTime}}"
+												disabled={{disableDisciplineLimit 'SB'}}
+												min="0"
+												type="number"
+												value={{disciplineLimit.SB}}
+											/>
+										</div>
+
+								</div>
+								{{/if}}
+							</div>
+							
+							<div class="conScheduledStudents">
+								{{#each lessonCards}}
+									<!-- Lesson Card -->
+									{{> tmpl_Lesson_Card }}
+								{{else}}
+									<h1 class="stamped text-center">No Private Lessons Scheduled</h1>
+								{{/each}}
+							</div>
+							
+						</div>
+					{{else}}
+						<h1 class="stamped text-center">No Private Lessons Scheduled</h1>
+					{{/each}}					
+			{{else}}
+
+				{{{helper_Loader}}}
+
+			{{/if}}
+			</div><!-- /#conPrivateTimes -->
+
+
+    	</div><!-- /#conLessonBoard -->
+
+
+
+
+
+
+
+    	<div id="conScheduledLessons">
+    		<div id="scheduledInstr" class="boardHeadings sideColumn">By Start Time <!-- Scheduled Instructors --></div>
+
+			<div id="conScheduledTimes">
+				
+				{{#each instrStartTime}}
+					<div class="scheduledSlot">
+						<p>{{instructorStartTime}}</p>
+						
+						{{#if hasInstructors skiInstrInfo}}
+							<ul class="instructors skiing">
+								{{#each skiInstrInfo}}
+									<li>{{firstName}} {{lastName}}</li>
+								{{/each}}
+							</ul>
+						{{/if}}
+						{{#if hasInstructors boardInstrInfo}}
+							<ul class="instructors snowboarding">
+								{{#each boardInstrInfo}}
+									<li>{{firstName}} {{lastName}}</li>
+								{{/each}}
+							</ul>
+						{{/if}}
+						{{#if hasInstructors unsignedInstrInfo}}
+							<ul class="instructors desk">
+								{{#each unsignedInstrInfo}}
+									<li>{{firstName}} {{lastName}}</li>
+								{{/each}}
+							</ul>
+						{{/if}}
+					</div>
+				{{else}}
+					<h4 class="stamped text-center">No Instructors Scheduled</h4>
+				{{/each}}
+
+			</div><!-- /#conScheduledTimes -->
+
+    	</div><!-- /#conScheduledInstr -->
+
+	
+
+
+
+
+
+
+
+    	{{#if isInstructorHelper}}
+			<div id="conInstrDisciplines">
+	    		<div id="instruDiscipline" class="boardHeadings sideColumn">By Discipline</div>
+
+				<div id="conScheduledDisciplines">
+					
+					<!-- Nav tabs -->
+					<ul id="displnTabs" class="nav nav-tabs" role="tablist">
+						{{#each instrDiscipline}}
+							<li role="presentation"><a href="#displn-{{title}}" aria-controls="{{displnTitle title}}" role="tab" data-taggle="tab">{{displnTitle title}}</a></li>
+						{{/each}}
+					</ul>
+
+					<!-- Tab panes -->
+					<div class="tab-content">
+						{{#if hasInstructors instrDiscipline}}
+							<div role="tabpanel" class="tab-pane fade in active" id="tabPlaceholder">
+								<h4 class="stamped text-center">Select a Discipline</h4>
+							</div>
+						{{/if}}
+
+						{{#each instrDiscipline}}
+						    <div role="tabpanel" class="tab-pane fade" id="displn-{{title}}">
+								<table class="table table-striped table-hover table-condensed">
+									<thead>
+										<tr>
+											<th>First</th>
+											<th>Last</th>
+											<th>Start</th>
+										</tr>
+									</thead>
+									<tbody>
+										{{#each instrInfo}}
+											<tr>
+												<td>{{firstName}}</td>
+												<td>{{lastName}}</td>
+												<td>{{getStartTime}}</td>
+											</tr>
+										{{/each}}
+									</tbody>
+								</table>
+
+						    </div>
+						{{else}}
+							<h4 class="stamped text-center">No Instructors Scheduled</h4>
+						{{/each}}
+					</div>
+
+
+
+
+				</div><!-- /#conScheduledTimes -->
+
+	    	</div><!-- /#conInstrDisciplines -->
+		{{/if}}
+	
+
+		<div id="conStatusKey" class="row">
+			{{#unless isKiosk}}
+				<p class="lessonStatus NOTCONFIRMED">&ndash; Instructor Not Confirmed</p>
+			{{/unless}}
+			<p class="lessonStatus NOTCHECKEDIN">&ndash; Not Checked In</p>
+			<p class="lessonStatus CHECKEDIN">&ndash; Checked In</p>
+			<p class="lessonStatus START">&ndash; Start</p>
+			<p class="lessonStatus HASNOTSTARTED">&ndash; Has Not Started</p>
+		</div>
+
+
+
+
+
+    </div>
+</template>
+

@@ -1,0 +1,18 @@
+<template name="view_startup">
+    <div id="viewStartup" style="display: none;">
+
+		{{#each approved_dashboard_access}}
+			<div class="conActionButton col-sm-offset-1 clearfix">
+				<a 
+					id="{{.}}"
+					href="{{pathFor .}}"
+					class="btnMainButtons btn btn-default invert"
+				>
+					<i class="fa {{display_dashboard_icons .}} fa-5x"></i> {{accessDisplayName}}
+				</a>
+			</div>
+		{{/each}}
+
+    </div>
+</template>
+

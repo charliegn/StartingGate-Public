@@ -1,0 +1,51 @@
+/* bootstrap-extension-variables.import.less */
+/*-- Bootstrap Variable Extensions --*/
+
+@invert-default-color:              #333;
+@invert-default-bg:                 #fff;
+@invert-default-border:             #ccc;
+
+@invert-primary-color:              @brand-primary;
+@invert-primary-bg:                 #fff;
+@invert-primary-border:             darken(@invert-primary-color, 5%);
+
+@invert-success-color:              @brand-success;
+@invert-success-bg:                 #fff;
+@invert-success-border:             darken(@invert-success-color, 5%);
+
+@invert-warning-color:              @brand-warning;
+@invert-warning-bg:                 #fff;
+@invert-warning-border:             darken(@invert-warning-color, 5%);
+
+@invert-danger-color:               @brand-danger;
+@invert-danger-bg:                  #fff;
+@invert-danger-border:              darken(@invert-danger-color, 5%);
+
+@invert-info-color:                 @brand-info;
+@invert-info-bg:                    #fff;
+@invert-info-border:                darken(@invert-info-color, 5%);
+
+.btn-default.invert {
+  .button-variant(@invert-default-color; @invert-default-bg; @invert-default-border);
+}
+.btn-primary.invert{
+  .button-variant(@invert-primary-color; @invert-primary-bg; @invert-primary-border);
+}
+// Warning appears as orange
+.btn-warning.invert {
+  .button-variant(@invert-warning-color; @invert-warning-bg; @invert-warning-border);
+}
+// Danger and error appear as red
+.btn-danger.invert {
+  .button-variant(@invert-danger-color; @invert-danger-bg; @invert-danger-border);
+}
+// Success appears as green
+.btn-success.invert {
+  .button-variant(@invert-success-color; @invert-success-bg; @invert-success-border);
+}
+// Info appears as blue-green
+.btn-info.invert {
+  .button-variant(@invert-info-color; @invert-info-bg; @invert-info-border);
+}
+
+/*-- END Extensions --*/

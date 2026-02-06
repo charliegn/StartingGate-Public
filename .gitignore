@@ -1,0 +1,8 @@
+.DS_Store
+.idea
+.meteor/local
+.meteor/meteorite
+.vscode
+
+settings-dev.json
+settings.json

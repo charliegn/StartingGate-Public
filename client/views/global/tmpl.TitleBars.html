@@ -1,0 +1,37 @@
+
+
+<template name="ctrl_Title_Bar">
+
+    <img id="imgLogoMain" src="/img/logo-BHSS.png" />
+
+    <h1 id="{{currentView}}">{{viewTitle}}</h1>
+
+	{{#if viewNeedsRefreshing}}
+		<button id="btnRefreshPage" class="btn btn-info bt-sm">
+			Return to Today
+			<i class="fa fa-share fa-right"></i> 
+		</button>
+	{{/if}}
+
+  
+
+	<div id="lessonClock">{{lessonClock}}</div>
+
+    <div id="conTitlebarActionButton">
+    	{{>Template.dynamic template=titlebarActionButton }}
+    </div>    
+
+</template><!--/titleBar-->
+
+
+
+<template name="action_Login">
+
+	{{> loginButtons align="right"}}	
+
+</template><!--/titleBar-->
+
+
+
+
+

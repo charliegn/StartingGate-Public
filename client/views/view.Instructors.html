@@ -1,0 +1,123 @@
+<template name="view_Instructors">
+    <div id="viewInstructors" class="sgForm container">
+
+        <div id="conSelectInstr" class="form-inline clearfix">
+			<div class="col-sm-24">
+
+                <label for="ddExistingInstr" class="col-sm-5 text-right">Modify Existing Instructor</label>
+                <select id="ddExistingInstr" class="makeChosen form-control" data-placeholder="Select an Instructor...">
+                    <option value=""></option>
+                    {{#each loadInstructors}}
+                    <option data-instr-id="{{_id}}" value="{{firstName}}:{{lastName}}">{{fullName}}</option>
+                    {{/each}}
+                </select>
+
+            </div>
+        </div>
+
+
+        <div id="formInstructorInfo" class="form-horizontal">
+            <div class="col-sm-13 col-sm-offset-1">
+
+                <div class="row">
+                    <div class="col-sm-15 pr-0">
+                        <label for="txtFirstName" class="col-sm-9 text-right reqLabel">Instructor:</label>
+                        <div class="col-sm-15">
+                            <input type="text" id="txtFirstName" name="First Name" class="form-control text-only required" placeholder="First name">
+                        </div>
+                    </div>
+                    <div class="col-sm-9">
+                        <input type="text" id="txtLastName" name="Last Name" class="form-control text-only required" placeholder="Last name">
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-15 pr-0">
+                        <label for="txtEmployeeId" class="col-sm-9 text-right">Employee ID #:</label>
+                        <div class="col-sm-15 pull-right">
+                            <input type="tel" id="txtEmployeeId" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="col-sm-9 pr-0">
+                        <label for="txtPhoneNumber" class="col-sm-8 text-right">Phone #:</label>
+                        <div class="col-sm-16">
+                            <input type="tel" id="txtPhoneNumber" class="form-control" pattern="([0-9]{3}) [0-9]{3}-[0-9]{4}" placeholder="(952) 435-7858">
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-15 pr-0">
+                        <label for="txtFirstName" class="col-sm-9 text-right">Employment Dates:</label>
+                        <div id="rowStartDate" class="col-sm-15 pr-0">
+                            <label for="txtStartDate" class="col-sm-8 text-right">Start Date</label>
+                            <div class="col-sm-16 pull-right">
+                                <input id="txtStartDate" name="Start Date" type="tel" class="form-control" maxlength="10" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" placeholder="MM/DD/YYYY">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="rowEndDate" class="col-sm-9 pr-0">
+                        <label for="txtEndDate" class="col-sm-8 text-right">End Date</label>
+                        <div class="col-sm-16">
+                            <input id="txtEndDate" name="End Date" type="tel" class="form-control" maxlength="10" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" placeholder="MM/DD/YYYY">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="col-sm-6 col-sm-offset-1">
+                <div id="conDiscipline" class="row">
+
+                    <label for="chkDiscipline" class="col-sm-6 text-right reqLabel">Discipline:</label>
+
+                    <div class="col-sm-16 col-sm-offset-1 btn-group" data-toggle="buttons">
+                        <label for="optSki" class="btn btn-default col-sm-8">
+                            <input type="radio" name="discipline" id="optSki" class="required" autocomplete="off" value="SKI">Ski
+                        </label>
+                        <label for="optSnowboard" class="btn btn-default col-sm-8">
+                            <input type="radio" name="discipline" id="optSnowboard" class="required" autocomplete="off" value="SB"><small>Snowboard</small>
+                        </label>
+                        <label for="optDesk" class="btn btn-default col-sm-8">
+                            <input type="radio" name="discipline" id="optDesk" class="required" autocomplete="off" value="D"><small>Front Desk</small>
+                        </label>
+                    </div>
+
+                </div>
+
+
+                <div id="conStatus" class="row">
+
+                    <label for="chkStatus" class="col-sm-6 text-right reqLabel">Status:</label>
+
+                    <div class="col-sm-16 col-sm-offset-1 btn-group" data-toggle="buttons">
+                        <label for="optActive" class="btn btn-default col-sm-8">
+                            <input type="radio" name="status" id="optActive" class="required" autocomplete="off" value="ACTIVE">Active
+                        </label>
+                        <label for="optInactive" class="btn btn-default col-sm-8">
+                            <input type="radio" name="status" id="optInactive" class="required" autocomplete="off" value="INACTIVE">Inactive
+                        </label>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div><!-- /#formInstructorInfo -->
+
+
+        <div id="conSaveCancelButtons">
+
+            <button id="btnCancel" class="btn btn-lg btn-danger invert"><i class="fa fa-ban fa-lg"></i> Cancel</button>
+
+            <button id="btnSave" class="btn btn-lg btn-success invert"><i class="fa fa-save fa-lg"></i> Save</button>
+
+        </div>
+    </div>
+</template>
+

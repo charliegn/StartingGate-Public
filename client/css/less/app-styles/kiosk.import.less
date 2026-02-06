@@ -1,0 +1,140 @@
+
+
+#viewKiosk {
+
+	#conLessonBoard {
+		right: 10px;
+		width: 99%;
+
+
+		#conPrivateTimes {
+			overflow: hidden;
+
+			.timeSlot { border-top-width: 4px; }
+
+			.conLessonCard {
+				border-width: 2px 2px 10px 10px;
+				border-top-color: #333333;
+				border-right-color: #333333;
+				box-shadow: 3px 4px 10px #333333;
+				float: none;
+				min-height: 85px;
+				width: 98.5%;
+			}
+
+			h3 { display: none; }
+
+			.info {
+
+				h4 {
+					border-bottom: none;
+					float: left;
+					font-size: 2.3em;
+					line-height: 1.6;
+
+					.mixIsRequested(@textColor) {
+						background: transparent;
+						color: @textColor;
+						content: '*';
+						font-size: 80%;
+						line-height: 1.1;
+						padding: 0 1px;
+						top: 10px;
+						position: relative;
+						left: 20px;
+					}
+
+					&:after {
+						.mixIsRequested(transparent);
+					}
+
+					&[data-requested="true"] {
+						&:after {
+							.mixIsRequested(@brand-danger);
+						}
+					}
+
+					&[data-requested="false"] {
+					}
+
+				}/*-- /h4 --*/
+
+				&.student {
+
+					h4 {
+
+						&:before {
+				    	@iconSize: 60px;
+				    	
+				    	background-repeat: no-repeat;
+				    	background-size: 100%;
+				    	content: '';
+				    	display: block;
+				    	float: left;
+				    	font-family: 'FontAwesome';
+				    	height: @iconSize;
+				    	width: @iconSize;
+				    }/*-- /:before --*/
+
+						&[data-discipline='SB']:before { background-image: url(@SnowboardingBkgndImg); }
+						&[data-discipline='SKI']:before { background-image: url(@SkiingBkgndImg); }
+						&[data-discipline='PVT-RACE']:before { 
+							background-image: url(@RacingBkgndImg);
+  						background-position-y: 10px;
+							background-size: 80%;
+						}
+
+					}/*-- /h4 --*/
+
+				}/*-- /.student --*/
+
+				p {
+					float: left;
+					font-size: 2.6em;
+
+					&.stamped { width: auto; }
+				}/*-- /p --*/
+
+
+			}/*-- /.info --*/
+
+
+		}
+
+
+	}
+
+	#conStatusKey {
+		bottom: 5px;
+		
+		.lessonStatus { 
+			font-size: 3em;
+			line-height: 40px;
+			margin: 0 2.5%;
+
+			@media (max-width: 1440px) { font-size: 2em; }
+
+			&:before { position: relative; top: 4px; }
+		}
+
+	}/*-- /#conStatusKey --*/
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

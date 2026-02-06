@@ -1,0 +1,49 @@
+
+
+.sgForm {
+	.fullScreen(10px, 0, 20px, 0);
+	background: #99C39A;
+	border: 1px solid #333333;
+	box-shadow: 1px 1px 3px #333;
+	padding: 15px;
+	width: calc(~'100% - 40px');
+
+	.row { 
+    margin: 15px 0; 
+    
+		label:not(.btn) { font-size: 1.4em; }
+    
+    &.row-narrow { margin: 0; }
+
+	}
+
+
+	.btn-group {
+		label.active { background: @brand-success; }
+	}
+
+
+	.reqLabel:before {
+		color: @brand-danger;
+		content: '*';
+			font-size: 0.7em;
+			position: relative;
+			top: -8px;
+		
+	}/*-- /.reqLabel --*/
+
+
+	.invalid { border: 3px solid red !important; }
+
+
+	#conSaveCancelButtons {
+		bottom: 20px;
+		position: absolute;
+		right: 40px;
+
+		.btn { margin-left: 20px; }
+		
+	}
+
+
+}/*-- /.sgForm --*/

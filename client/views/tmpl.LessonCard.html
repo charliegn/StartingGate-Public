@@ -1,0 +1,130 @@
+<template name="tmpl_Lesson_Card">
+
+	<div id="{{_id}}" class="conLessonCard {{lessonStatus}}" data-lesson-date="{{lessonDate}}" data-start-time="{{startTime}}">
+	
+		{{#unless isKiosk}}
+			<div class="ddLessonOpts input-group dropdown pull-right">
+				<i class="editInfo fa fa-cog dropdown-toggle" data-toggle="dropdown"></i>
+				<ul class="lessonOpts dropdown-menu dropdown-menu-right" role="menu">
+					<li><a data-lesson-id="{{_id}}" href="#" class="showAdtlInfo"><i class="fa fa-info-circle fa-lg text-info"></i> Additional Info</a></li>
+					<!-- <li class="disabled"><a href="#" class="showAdtlInfo"><i class="fa fa-info-circle fa-lg text-default"></i> Additional Info</a></li> -->
+					
+					{{#unless isInstructorHelper}}
+						<li role="separator" class="divider"></li>
+						
+						<li><a data-lesson-id="{{_id}}" href="{{pathFor route='private-lesson-registration'}}" class="editLessonInfo"><i class="fa fa-edit fa-lg"></i> Edit Lesson Info</a></li>
+						<li><a data-lesson-id="{{_id}}" href="{{pathFor route='private-lesson-registration'}}" class="duplicateLesson"><i class="fa fa-clone fa-lg"></i> Duplicate Lesson</a></li>
+					
+						<li role="separator" class="divider"></li>
+					
+						
+						{{#if instructorUnconfirmed}}
+								<li class="confirmInstructor clearfix">
+								
+								<button data-lesson-id="{{_id}}" data-lesson-status="NOTCHECKEDIN" class="btnConfirmInstructor btn btn-success btn-sm">
+									<span class="fa-stack fa-lg">
+								  	<i class="fa fa-user fa-stack-2x"></i>
+								  	<i class="fa fa-check fa-stack-1x text-success"></i>
+									</span>
+
+									Confirm Instructor
+								
+								</button>
+
+							</li>
+						{{else}}
+							<li><a data-lesson-id="{{_id}}" data-current-lesson-status="{{lessonStatus}}" data-lesson-status="CHECKEDIN" href="#" class="changeStatus"><i class="fa fa-square fa-lg text-primary"></i> Checked In</a></li>
+							<li><a data-lesson-id="{{_id}}" data-current-lesson-status="{{lessonStatus}}" data-lesson-status="START" href="#" class="changeStatus"><i class="fa fa-square fa-lg text-success"></i> Start</a></li>
+						
+							<!-- <li><a data-lesson-id="{{_id}}" data-current-lesson-status="{{lessonStatus}}" data-lesson-status="HASNOTSTARTED" href="#" class="changeStatus"><i class="fa fa-square fa-lg text-danger"></i> Has Not Started</a></li> -->
+							<!-- <li class="disabled"><a data-lesson-id="{{_id}}" data-current-lesson-status="{{lessonStatus}}" data-lesson-status="HASNOTSTARTED" href="#"><i class="fa fa-square fa-lg text-danger"></i> Has Not Started</a></li> -->
+						{{/if}}
+
+						<li role="separator" class="divider"></li>
+						
+						<li class="cancelConfirmItem clearfix">
+							
+							<a href="#" class="cancelLesson"><i class="fa fa-ban fa-lg text-danger"></i> Cancel Lesson</a>
+							<button data-lesson-id="{{_id}}" data-lesson-status="CANCELLED" class="changeStatus btn btn-danger center-block">
+								<i class="fa fa-ban"></i> Confirm Cancel
+							</button>
+
+						</li>
+					{{/unless}}
+				</ul>			
+			</div>
+		{{/unless}}
+
+
+		<h3>{{{showDiscipline discipline}}}</h3>
+		
+		{{#if isInstructorHelper}}										
+			<div class="info instructor">
+				<h4 data-requested="{{instructor.requested}}">Instructor:</h4>
+				{{#if instructor.fullName}}
+					<p>{{capName instructor.fullName}}</p>
+				{{else}}
+					<p class="stamped text-italic">Unassigned</p>
+				{{/if}}
+			</div>
+
+			<div class="info student">
+				<h4>Student:</h4>
+				<p>{{capName student.fullName}}</p>
+			</div>
+		{{else}}
+			<div class="info student">
+				<h4 data-discipline="{{discipline}}">Student:</h4>
+				<p>{{capName student.fullName}}</p>
+			</div>
+			
+			<div class="info instructor">
+				<h4 data-requested="{{instructor.requested}}">Instructor:</h4>
+				{{#with instructor}}
+					{{#if isKiosk}}
+						{{#if fullName}}
+							<p>{{capName fullName}}</p>
+						{{else}}
+							<p class="stamped text-italic">Unassigned</p>
+						{{/if}}
+					{{else}}
+						{{#if fullName}}
+							<p>{{capName fullName}}</p>
+						{{else}}
+							<div id="conInstrChosen_{{../_id}}">
+								<select id="ddInstrChosen_{{../_id}}" class="makeChosen form-control" data-placeholder="Unassigned">
+									<option value=""></option>
+									{{#each allActiveInstructors ../discipline}}
+										<option value="{{firstName}}:{{lastName}}:{{_id}}">{{fullName}}</option>
+									{{/each}}
+								</select>
+							</div>
+						{{/if}}
+					{{/if}}
+				{{/with}}
+			</div>
+		{{/if}}
+
+		{{#if numOfAdtlPeople}}
+			<div class="conAdtlPeople"><i class="fa fa-group fa-sm"></i> +{{numOfAdtlPeople}}</div>
+		{{/if}}
+
+		{{#if lessonHasNote}}
+			<div class="conHasLessonNote"><i class="fa fa-star fa-sm"></i></div>
+		{{/if}}
+
+	</div><!-- /.conLessonCard -->	
+</template>
+
+
+
+
+
+
+
+
+
+
+
+
+

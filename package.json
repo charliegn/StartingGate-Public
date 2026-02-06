@@ -1,0 +1,25 @@
+{
+  "name": "StartingGate",
+  "version": "1.13.0",
+  "description": "StartingGate is a Ski & Snowboard Lessons tracking application",
+  "main": "index.html",
+  "dependencies": {
+    "babel-runtime": "^6.26.0",
+    "bcrypt": "^1.0.3",
+    "body-parser": "^1.16.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/charliegn/StartingGate.git"
+  },
+  "author": "GN Services",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/charliegn/StartingGate/issues"
+  },
+  "homepage": "https://github.com/charliegn/StartingGate#readme"
+}

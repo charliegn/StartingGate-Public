@@ -1,0 +1,26 @@
+<template name="mstr_Layout">
+
+  {{>ctrl_Nav_Panel}}
+
+	<div id="fullContainer">
+    <div id="content-wrap">
+
+      <header id="ctrlTitleBar">
+        {{>ctrl_Title_Bar}}
+      </header>
+
+      <main>
+				{{#if Template.subscriptionsReady }}
+          {{> Template.dynamic template=main data=data }}
+        {{else}}
+        	{{> loading}}
+        {{/if}}
+      </main>
+    </div>
+	</div>
+
+	{{> Template.dynamic template=modals }}
+
+	{{>mdl_Utilities}}
+
+</template><!--/mstr_Layout-->

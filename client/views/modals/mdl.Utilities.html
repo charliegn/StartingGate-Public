@@ -1,0 +1,85 @@
+<!--============================================================================================-->
+<!-- Modal Utility Templates ------------------------------------------------------------------------- -->
+
+<template name="mdl_Utilities">
+
+
+        <!--Modal: Loading -->
+        <div class="modal fade" id="mdl-Utilities-Loading" tabindex="-1" role="dialog" aria-labelledby="Saving Data" aria-hidden="true">
+                 <div class="modal-dialog modal-sm">
+                    {{>view_Utility_Loading}}
+                 </div>
+        </div><!-- /.modal -->
+
+
+        <!--Modal: Saving Data  -->
+        <div class="modal fade" id="mdlSavingData" tabindex="-1" role="dialog" aria-labelledby="Saving Data" aria-hidden="true">
+                 <div class="modal-dialog modal-sm">
+                     <div class="modal-content text-color-green">
+                         <h1>Saving Data</h1>
+                         <p><i class="fa fa-spinner fa-pulse fa-4x"></i></p>
+                     </div>
+                 </div>
+        </div><!-- /.modal -->
+
+
+        <!--Modal: Application Error w/ Refresh -->
+        <div class="modal fade" id="mdlAppErrorRefresh" tabindex="-1" role="dialog" aria-labelledby="Application Error" aria-hidden="true">
+                 <div class="modal-dialog modal-sm">
+                     <div class="modal-content text-color-red">                     
+                         {{>mdl_Application_Error}}
+                         <p><button type="button" class="btn btn-success btn-sm" onclick="javascript:location.reload(true)"><i class="fa fa-refresh text-success"></i> refresh page</button></p>
+                     </div>
+                 </div>
+        </div><!-- /.modal -->
+
+
+        <!--Modal: Application Error w/o Refresh -->
+        <div class="modal fade" id="mdlAppError" tabindex="-1" role="dialog" aria-labelledby="Application Error" aria-hidden="true">
+                 <div class="modal-dialog modal-sm">
+                     <div class="modal-content text-color-red">                     
+                         {{>mdl_Application_Error}}
+                     </div>
+                 </div>
+        </div><!-- /.modal -->
+
+
+        <!--Modal: Auth Token Error  -->
+        <div class="modal fade" id="mdlAuthTokenError" tabindex="-1" role="dialog" aria-labelledby="Auth Token Error" aria-hidden="true">
+                 <div class="modal-dialog modal-sm">
+                     <div class="modal-content text-color-red">
+                         <h1>Authentication Token Error</h1>
+                         <p><i class="fa fa-ban fa-4x"></i></p>
+                         <p>How embarrassing...</p>
+                         <p>Please close this window tab and start again. <br />
+                            If you continue to experience this error, please contact support.</p>
+                     </div>
+                 </div>
+        </div><!-- /.modal -->
+
+
+        <!--Modal: Access Denied -->
+        <div class="modal fade" id="mdl-Utilities-AccessDenied" tabindex="-1" role="dialog" aria-labelledby="Saving Data" aria-hidden="true">
+                 <div class="modal-dialog modal-sm">
+                     <div class="modal-content text-color-red">
+                         <h1>Access Denied</h1>
+                         <p><i class="fa fa-ban fa-4x"></i></p>
+                     </div>
+                 </div>
+        </div><!-- /.modal -->
+
+
+</template>
+
+
+
+<template name="mdl_Application_Error">
+    <h1>Error</h1>
+    <p><i class="fa fa-ban fa-4x"></i></p>
+    <p>How embarrassing...please try again.</p>            
+</template>
+
+
+
+<!--/ Modal Utility Templates ------------------------------------------------------------------------ -->
+<!--============================================================================================-->

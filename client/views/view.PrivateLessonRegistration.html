@@ -1,0 +1,306 @@
+<template name="view_Private_Lesson_Registration">
+<div id="viewPrivateLessonRegistration" class="sgForm container">
+
+		<div id="formPODupload" class="form-inline clearfix">
+			<div class="col-sm-24">
+				
+				{{#if isEditingLesson}}
+					<h2 class="stamped text-center">Editing Lesson Infomation</h2>
+				{{else}}
+					{{#if isDuplicatingLesson}}
+						<h2 class="stamped text-center">Duplicating Lesson Infomation</h2>
+					{{else}}	
+						<label for="podFileUpload">Upload POD Lesson File <small>(CSV)</small></label>
+						
+						<div class="input-group">
+							<input type="file" class="form-control" id="podFileUpload" multiple />
+							<span class="input-group-btn">
+								<button id="btnUploadPOD" class="btn btn-primary btn-file"><i class="fa fa-upload"></i>Upload</button>
+							</span>
+						</div><!-- /input-group -->
+					{{/if}}
+				{{/if}}
+
+				</div>
+		</div>
+
+		<div id="formRegisterStudent" class="form-horizontal">
+			<div class="col-sm-17">
+				
+				<div class="row">
+					<label for="txtFirstName" class="col-sm-6 col-md-6 col-lg-6 text-right reqLabel">Student</label>
+					
+					<div class="col-sm-6 col-md-6 col-lg-6">
+						<input type="text" id="txtFirstName" class="form-control required" placeholder="First name">
+					</div>
+
+					<div class="col-sm-6 col-md-6 col-lg-6">
+						<input type="text" id="txtLastName" class="form-control required" placeholder="Last name">
+					</div>
+				
+					<label for="txtDOB" class="col-sm-1 col-md-1 col-lg-1 reqLabel">D.O.B.</label>
+
+					<div class="col-sm-4 col-md-4 col-lg-4 pull-right">
+						<input type="tel" id="txtDOB" class="form-control required" maxlength="10" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" placeholder="MM/DD/YYYY">
+					</div>
+<!-- 
+					<div class="form-group col-sm-4 col-md-4 col-lg-4 pull-right">
+            <div class='input-group datePicker' id='conDOB'>
+                <input type="text" id="txtDOB" class="form-control required">
+                <span class="openPicker input-group-addon">
+                    <span class="fa fa-calendar"></span>
+                </span>
+            </div>
+					</div>
+ -->
+ 				</div>
+
+
+				<div class="row">
+					
+					<label for="txtFirstNameParent" class="col-sm-6 col-md-6 col-lg-6 text-right">Parent/Guardian</label>
+					
+					<div class="col-sm-9 col-md-9 col-lg-9">
+						<input type="text" id="txtFirstNameParent" class="form-control" placeholder="First name">
+					</div>
+
+					<div class="col-sm-9 col-md-9 col-lg-9">
+						<input type="text" id="txtLastNameParent" class="form-control" placeholder="Last name">
+					</div>
+				
+	
+				</div>
+
+
+
+				<div class="row">
+					
+					<label for="txtPhoneNumber" class="col-sm-6 col-md-6 col-lg-6 text-right reqLabel">Phone #</label>
+					
+					<div class="col-sm-4 col-md-4 col-lg-4">
+						<input type="tel" id="txtPhoneNumber" class="form-control required" pattern="([0-9]{3}) [0-9]{3}-[0-9]{4}" placeholder="(952) 435-7858">
+					</div>
+
+				</div>
+
+
+
+				<div class="row">
+					
+					<label for="txtSpecialNeeds" class="col-sm-6 col-md-6 col-lg-6 text-right">Special Needs</label>
+					
+					<div class="col-sm-18 col-md-18 col-lg-18">
+						<input type="text" id="txtSpecialNeeds" class="form-control" placeholder="Allergies, Learning or Physical limitations">
+					</div>
+	
+				</div>
+
+
+
+				<div id="rowAdtlPersons" class="row">
+
+					<div id="conNotes" class="col-sm-4 col-md-4 col-lg-4">
+						<i id="notes" class="fa fa-edit fa-5x text-default"></i>
+					</div>					
+					
+					<label for="txtAdtlFirstName" class="col-sm-6 col-md-6 col-lg-6 text-right">Additional Persons</label>
+					
+					
+					<div id="conFirstAdtlPersonInfo" class="col-sm-14 col-md-14 col-lg-14"> 
+						{{> tmpl_PrivateLessons_AdtlPeople }}
+					</div>
+
+				</div>
+
+
+
+				<div id="rowAdtlPersonInfo" class="row">
+
+					<div id="conAdtlPersonInfo" class="col-sm-14 col-md-14 col-lg-14 col-sm-offset-6 col-md-offset-6 col-lg-offset-6"> 
+						{{#each additionalPeople}}					
+							{{> tmpl_PrivateLessons_AdtlPeople }}
+						{{/each}}
+					</div>
+
+				</div>
+
+			</div>
+
+
+
+
+
+
+
+
+
+
+
+
+			<div class="col-sm-6 col-md-6 col-lg-6 col-sm-offset-0 col-md-offset-1">
+		
+				<div id="rowLessonDate" class="row row-narrow">
+					
+					<div class="row row-narrow col-sm-10 col-md-10 col-lg-10">
+						<label for="txtLessonDate" class="text-right reqLabel">Lesson Date</label>
+						<ul id="conCurrentSelectedDates">
+							<!-- This is filled in by jQuery when dates are selected -->
+						</ul>
+					</div>
+
+					<div class="form-group col-sm-14 col-md-14 col-lg-14">
+            <div id='conLessonDate' class='input-group'></div>
+					</div>
+	
+				</div>
+
+
+
+				<div class="row row-narrow">
+					
+					<div class="row row-narrow">
+						<label for="ddDuration" class="col-sm-6 text-center pull-right">Duration</label>
+						<label for="txtStartTime" class="col-sm-11 text-center pull-right reqLabel">Start Time</label>		
+					</div>
+
+					<div class="row row-narrow">
+						
+						<div class="col-sm-6 col-sm-offset-2 text-center pull-right">
+							<div class="form-group">                
+					            <div class="input-group datePicker" id="conDuration">
+					                <input type="text" id="txtDuration" class="form-control" autocomplete="off">
+					                <span class="openPicker input-group-addon">
+					                    <span class="fa fa-clock-o"></span>
+					                </span>
+					            </div>
+							</div>
+						</div>
+
+						<div class="col-sm-7 col-sm-offset-2 text-center pull-right">
+							<div class="form-group">                
+					            <div class="input-group datePicker" id="conStartTime">
+					                <input type="text" id="txtStartTime" class="form-control required" autocomplete="off">
+					                <span class="openPicker input-group-addon">
+					                    <span class="fa fa-clock-o"></span>
+					                </span>
+					            </div>			
+							</div>						
+						</div>
+
+						
+					</div>
+				</div>
+
+
+
+				<div id="conDiscipline" class="row">
+					
+					<label for="chkDiscipline" class="col-sm-10 col-md-10 col-lg-10 text-right reqLabel">Discipline</label>
+					
+					<div class="col-sm-14 col-md-14 col-lg-14 btn-group" data-toggle="buttons">
+					  <label for="optSki" class="btn btn-default col-sm-8">
+					    <input type="radio" name="discipline" id="optSki" class="required" autocomplete="off" value="SKI">Ski
+					  </label>
+					  <label for="optSnowboard" class="btn btn-default col-sm-8">
+					    <input type="radio" name="discipline" id="optSnowboard" class="required" autocomplete="off" value="SB"><small>Snowboard</small>
+					  </label>
+					  <label for="optPrivateRace" class="btn btn-default col-sm-8">
+					    <input type="radio" name="discipline" id="optPrivateRace" class="required" autocomplete="off" value="PVT-RACE">Racing
+					  </label>
+					</div>
+	
+				</div>
+
+
+
+				<div class="row">
+					
+					<label for="ddType" class="col-sm-10 col-md-10 col-lg-10 text-right reqLabel">Type</label>
+					
+					<div class="col-sm-14 col-md-14 col-lg-14">
+						<select id="ddType" class="makeChosen form-control required" data-placeholder="Select a Type...">
+							<option value=""></option>
+							<option value="General">General</option>
+							<option value="Park">Park</option>
+							<option value="Race–SL">Race–SL</option>
+							<option value="Race–GS">Race–GS</option>
+						</select>
+					</div>
+	
+				</div>
+
+
+
+
+				<div class="row">
+					
+					<label for="ddAbilityLevel" class="col-sm-10 col-md-10 col-lg-10 text-right reqLabel">Ability Level</label>
+					
+					<div class="col-sm-14 col-md-14 col-lg-14">
+						<select id="ddAbilityLevel" class="makeChosen form-control required" data-placeholder="Select an Ability Level...">
+							<option value=""></option>
+							<option value="1" >1 </option>
+							<option value="1+">1+</option>
+							<option value="2" >2 </option>
+							<option value="3" >3 </option>
+							<option value="4" >4 </option>
+							<option value="5" >5 </option>
+							<option value="6" >6 </option>
+						</select>
+					</div>
+	
+				</div>
+
+
+
+
+				<div class="row">
+
+					<label for="ddReqInstr" class="col-sm-10 col-md-10 col-lg-10 text-right">Instructor</label>
+
+					<div class="col-sm-14 col-md-14 col-lg-14">
+
+						<!-- {{> tmpl_instructors_dropdown }} -->
+						
+						<select id="ddReqInstr" class="makeChosen form-control" data-placeholder="Select an Instructor...">
+							<option value=""></option>
+							<option value="">&lt;--Unassigned--&gt;</option>
+							{{#each loadInstructors}}
+								<option data-instr-id="{{_id}}" value="{{firstName}}:{{lastName}}">{{fullName}}</option>
+							{{/each}}
+						</select>
+						
+						<div id="conInstrReq">
+							<i class="fa fa-warning fa-lg text-danger"></i> <label for="chkInstrReq">Requested &ndash;</label>
+							<span class="checkbox-radio-control checkbox-small">
+								<input id="chkInstrReq" type="checkbox" />
+								<span class="inputCheckbox">&nbsp;</span>
+							</span>
+						</div>
+
+					</div>
+	
+				</div>
+
+				<input type="hidden" id="txtLessonStatus" value="NEW" />
+		
+
+			</div>
+
+		</div><!-- /#formRegisterStudent -->
+
+	
+		<div id="conSaveCancelButtons">
+			
+			{{!-- #if isEditingLesson --}}
+				<button id="btnCancelEditingLesson" class="btn btn-lg btn-danger invert"><i class="fa fa-ban fa-lg"></i> Cancel</button>
+			{{!-- /if --}}
+
+			<button id="btnSaveLesson" class="btn btn-lg btn-success invert"><i class="fa fa-save fa-lg"></i> Save Lesson</button>
+			
+		</div>
+
+
+    </div>
+</template>
+

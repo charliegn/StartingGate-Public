@@ -1,0 +1,45 @@
+.mixinSearchResultsBase() {
+  background: #FFFFFF;
+  // border: 1px solid #4d4c4c;
+  box-shadow: 3px 3px 4px rgba(0, 0, 0, 0.7);
+  // padding: 10px;    
+  max-height: 500px;
+  overflow-y: auto;  
+  position: relative;
+  z-index: 1;  
+}
+
+
+#conSearchLesson {
+  margin-top: 10px;
+
+  button { 
+    background: #428aca;
+    color: #ffffff;
+    bottom: 32px;
+    border-width: 1px 0 0 1px;
+    position: relative;
+    text-shadow: 1px 1px 1px #222222;
+    width: calc(~'100% - 15px');
+    z-index: 1;
+  }
+
+  input { padding-left: 5px; width: 400px; }
+
+  .no-results { .mixinSearchResultsBase(); }
+
+  #conSearchLessonResults {
+    .mixinSearchResultsBase();
+    
+    .conSearchResult {
+      background: #FFFFFF;
+      border: 1px solid #CCCCCC;
+      padding: 10px;
+
+      &:last-child {
+        margin-bottom: 40px;
+      }
+    }
+  }
+
+}

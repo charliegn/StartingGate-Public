@@ -1,0 +1,27 @@
+<template name="tmpl_Search_Results">
+  <div class="conSearchResult">
+    
+    <a data-lesson-id="{{__originalId}}" data-lesson-date="{{lessonDate}}" href="#" class="goToLessonDate">
+      {{student.fullName}} on {{lessonDate}} at {{lessonTimeAs12hrFormatHelper startTime}}
+    </a>
+
+<!-- 
+    <div class="ddLessonOpts input-group dropdown pull-right">
+      <i class="editInfo fa fa-info dropdown-toggle" data-toggle="dropdown"></i>
+      <ul class="lessonOpts dropdown-menu dropdown-menu-right" role="menu">
+        <li>
+          <a data-lesson-id="{{__originalId}}" data-lesson-date="{{lessonDate}}" href="#" class="goToLesson">
+            <i class="fa fa-info-circle fa-lg text-info"></i> Go To Lesson</a>
+        </li>
+        <li role="separator" class="divider"></li>
+    
+        <li>
+          <a data-lesson-id="{{__originalId}}" href="{{pathFor route='private-lesson-registration'}}" class="duplicateLesson">
+            <i class="fa fa-clone fa-lg"></i> Duplicate Lesson</a>
+        </li>
+      </ul>
+    </div>
+-->
+    
+  </div>
+ </template>

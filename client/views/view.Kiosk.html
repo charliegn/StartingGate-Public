@@ -1,0 +1,67 @@
+<template name="view_Kiosk">
+    <div id="viewKiosk" class="lessonBoard container">
+
+
+		<div id="conLessonDate">
+        	<input type="text" id="txtLessonDate" class="form-control" disabled="disabled" />
+        </div>
+
+
+    	<div id="conLessonBoard">
+	
+			<div class="row">
+				<div id="startTime" class="boardHeadings">Start Times</div>
+				<div id="privateLessons" class="boardHeadings">Private Lessons</div>
+			</div>
+
+			<div id="conPrivateTimes">
+			{{#if Template.subscriptionsReady}}
+
+					{{#each startTimeGroupHelper}}
+						<!-- New Lesson Start Time -->
+						{{logThis 1}}
+						<div class="timeSlot kiosk">
+							
+							<div class="conStartTime">
+								{{lessonTimeAs12hrFormatHelper lessonStartTime}}
+							</div>
+							
+							<div class="conScheduledStudents">
+								
+								{{#each lessonCards}}
+								<!-- Lesson Card -->
+
+									{{> tmpl_Lesson_Card}}
+
+								{{else}}
+									<h1 class="stamped text-center">No Private Lessons Scheduled</h1>
+								{{/each}}
+							
+							</div>
+
+						</div>
+					{{else}}
+						<h1 class="stamped text-center">No Private Lessons Scheduled</h1>
+					{{/each}}
+			{{else}}
+
+				{{{helper_Loader}}}
+
+			{{/if}}
+			</div><!-- /#conPrivateTimes -->
+
+
+    	</div><!-- /#conLessonBoard -->
+
+
+
+
+
+		{{> tmpl_lesson_status_legend}}
+
+
+
+
+    </div>
+</template>
+

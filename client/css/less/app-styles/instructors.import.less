@@ -1,0 +1,37 @@
+/*
+	NOTE: Several Base styling leverages Private Lesson Registration form styling.
+				The below are overrides and/or extentions of those styles.
+*/
+
+
+
+#viewInstructors {
+
+	#conSelectInstr {
+		border-bottom: 2px solid navy;
+		font-size: 1.5em;
+		margin-bottom: 10px;
+		padding: 50px 25px;
+	}
+	
+	label[for="ddExistingInstr"] { margin-right: 15px; }
+	#ddExistingInstr { width: 400px; }
+
+	.btn-group {
+		label.active { font-weight: bold; }
+		label[for="optInactive"].active { background: @brand-danger; }
+	}
+
+
+}/*-- /#viewLessonBoard --*/
+
+
+.ddAdminInstrOpts {
+	float: right;
+	position: relative;
+	top: 10px;
+	width: 40px;
+
+	.dropdown-menu .divider { height: 2px; }
+}
+

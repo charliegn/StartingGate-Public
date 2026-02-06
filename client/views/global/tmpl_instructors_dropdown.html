@@ -1,0 +1,12 @@
+
+<template name="tmpl_instructors_dropdown">
+	<select class="makeChosen form-control" id="ddReqInstr" data-placeholder="Select an Instructor...">
+		<option value=""></option>
+		<!-- <option value="Tom Schultz (test)">Tom Schultz (TEMP)</option> -->
+
+		{{#each loadInstructors}}
+			<option value="{{firstName}}:{{lastName}}">{{fullName}}</option>
+		{{/each}}
+
+	</select>
+</template>

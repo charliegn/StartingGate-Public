@@ -1,0 +1,28 @@
+<!--============================================================================================-->
+<!-- navPanel Templates -------------------------------------------------------------------------->
+
+<!--suppress HtmlUnknownTarget -->
+<template name="ctrl_Nav_Panel">
+<aside id="ctrlNavPanel">
+
+    <ul class="nav-link-list">
+      	<li><label>Menu</label></li>
+		
+		<li><a href="{{pathFor route='startup'}}"><span class="fa fa-lg fa-home"></span>Home</a></li>
+		
+		{{#each approved_dashboard_access}}
+			<li><a href="{{.}}"><span class="fa fa-lg {{display_dashboard_icons .}}"></span> {{accessDisplayName}}</a></li>					
+		{{/each}}
+
+    </ul>
+
+	<div id="conLogoutButton">
+	    <button id="btnLogout" class="btn btn-danger">Logout <i class="fa fa-sign-out"></i></button>
+	</div>
+
+</aside>
+</template><!--/navPanel-->
+
+
+<!--/ navPanel Templates =======================================================================-->
+<!--============================================================================================-->

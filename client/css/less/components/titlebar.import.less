@@ -1,0 +1,100 @@
+/*-- titlebar.import.less --*/
+
+
+
+
+#ctrlTitleBar {
+  background: #1B3280;
+  color: #FFFFFF;
+  height: 70px;
+  padding: 5px;
+  position: relative;
+  z-index: 1000;
+
+  h1 {
+    display: inline;
+    font: 3em 'Overlock', sans-serif;
+    letter-spacing: 1.5px;
+    margin-left: 15px;
+    vertical-align: middle;
+  }
+
+  a {
+    /*color: #ffffff;*/
+    cursor: pointer;
+    display: block;
+    margin: 3px 0 0 10px;
+
+    &:hover { text-decoration: none; }
+
+    &.btnBack {
+      margin-left: 15px;
+      font-size: 30px;
+    }
+
+  }/*-- /a --*/
+
+  
+  #imgLogoMain {
+    cursor: pointer;
+    width: 110px;
+  }
+
+  #conTitlebarActionButton {
+    position: absolute;
+    right: 25px;
+    top: 5px;
+
+
+    #login-buttons { 
+      position: relative;
+      top: 20px; 
+
+      .login-link-text { color: #FFFFFF; }
+    
+      #login-buttons-open-change-password { display: none; }
+
+    }/*-- /#login-buttons --*/
+
+
+    #btnAddALesson {
+      @sidePadding: 40px;
+
+      margin-top: 5px;
+      padding-left: @sidePadding;
+      padding-right: @sidePadding;
+      
+    }/*-- /#btnAddALesson --*/
+
+
+    .popoverUploadInstr {
+      left: -200px !important;
+      right: 0 !important;
+      max-width: 450px;
+
+      &.bottom > .arrow { left: 75% !important; }
+
+      .popover-title {
+        color: #444444;
+        font-weight: bold;
+        text-align: center;        
+      }
+
+      #instrFileUpload { 
+        width: 310px; 
+
+      }/*-- /#instrFileUpload --*/
+
+
+    }/*-- /#popoverUploadInstr --*/
+
+    
+
+
+  }/*-- /#conTitlebarActionButton --*/
+
+
+}/* END ctrlTitleBar */
+
+
+
